@@ -20,5 +20,10 @@ export function truncate(text, maxLength) {
   if (text.length <= maxLength) {
     return text;
   }
-  return text.slice(0, maxLength - 1) + "…";
+  const cut = text.slice(0, maxLength - 1);
+  const lastSpace = cut.lastIndexOf(" ");
+  if (lastSpace > 0) {
+    return cut.slice(0, lastSpace).trimEnd() + "…";
+  }
+  return cut + "…";
 }
