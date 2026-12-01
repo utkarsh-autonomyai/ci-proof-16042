@@ -22,6 +22,10 @@ test("truncate cuts mid-word when there is no space before the limit", () => {
   assert.equal(truncate("hello", 4), "hel…");
 });
 
+test("truncate cuts mid-word when the space sits at the limit, not before it", () => {
+  assert.equal(truncate("hello world", 5), "hell…");
+});
+
 test("truncate cuts on the last word boundary before the limit", () => {
   assert.equal(truncate("hello world", 8), "hello…");
 });
@@ -36,6 +40,10 @@ test("truncate drops the space it cuts on", () => {
 
 test("truncate cuts at the last of several spaces", () => {
   assert.equal(truncate("hello  world", 8), "hello…");
+});
+
+test("truncate cuts on a word boundary after a single-character word", () => {
+  assert.equal(truncate("a bcdef", 4), "a…");
 });
 
 test("truncate cuts mid-word when the only space comes first", () => {
