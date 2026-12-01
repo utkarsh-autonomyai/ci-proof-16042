@@ -53,3 +53,17 @@ test("truncate returns an empty string when there is no room", () => {
 test("truncate returns an empty string for an empty string", () => {
   assert.equal(truncate("", 5), "");
 });
+
+test("truncate cuts a string that is one character over the limit", () => {
+  assert.equal(truncate("hello!", 5), "hell…");
+});
+
+test("truncate counts the ellipsis inside the limit", () => {
+  const result = truncate("the quick brown fox", 4);
+  assert.equal(result, "the…");
+  assert.equal(result.length, 4);
+});
+
+test("truncate returns an empty string when the limit is negative", () => {
+  assert.equal(truncate("hello", -3), "");
+});
