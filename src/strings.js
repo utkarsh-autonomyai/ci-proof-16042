@@ -12,3 +12,13 @@ export function titleCase(text) {
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join(" ");
 }
+
+export function truncate(text, maxLength) {
+  if (maxLength < 1) {
+    return "";
+  }
+  if (text.length <= maxLength) {
+    return text;
+  }
+  return text.slice(0, maxLength - 1) + "…";
+}
