@@ -18,8 +18,28 @@ test("truncate leaves text shorter than the limit unchanged", () => {
   assert.equal(truncate("hello", 10), "hello");
 });
 
-test("truncate cuts text to the limit with an ellipsis", () => {
-  assert.equal(truncate("hello world", 8), "hello w…");
+test("truncate cuts mid-word when there is no space before the limit", () => {
+  assert.equal(truncate("hello", 4), "hel…");
+});
+
+test("truncate cuts on the last word boundary before the limit", () => {
+  assert.equal(truncate("hello world", 8), "hello…");
+});
+
+test("truncate keeps the whole word when the limit lands on the space", () => {
+  assert.equal(truncate("hello world", 6), "hello…");
+});
+
+test("truncate drops the space it cuts on", () => {
+  assert.equal(truncate("hello world", 7), "hello…");
+});
+
+test("truncate cuts at the last of several spaces", () => {
+  assert.equal(truncate("hello  world", 8), "hello…");
+});
+
+test("truncate cuts mid-word when the only space comes first", () => {
+  assert.equal(truncate(" hello world", 5), " hel…");
 });
 
 test("truncate keeps the ellipsis as the only character when the limit is one", () => {
